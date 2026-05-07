@@ -1,0 +1,30 @@
+<!doctype html>
+<html lang="pl">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Hackathon Presentation Studio</title>
+  <link rel="stylesheet" href="/styles.css" />
+</head>
+<body>
+  <header>
+    <div><p class="eyebrow">AI-driven hackathon</p><h1>Presentation Studio</h1></div>
+    <p>Agenda, odpowiedzi, artefakty, koszty, jakość, wnioski i demo script w jednym miejscu.</p>
+  </header>
+  <main>
+    <section class="cards" id="summary"></section>
+    <nav>
+      <button data-tab="agenda" class="active">Agenda</button><button data-tab="artifacts">Artefakty</button>
+      <button data-tab="costs">Koszty</button><button data-tab="quality">Jakość</button>
+      <button data-tab="insights">Wnioski</button><button data-tab="demo">Demo script</button>
+    </nav>
+    <section id="agenda" class="tab active"><div id="sections"></div></section>
+    <section id="artifacts" class="tab"><h2>Artefakty procesu</h2><form id="artifactForm"><input name="title" placeholder="Tytuł" required><input name="type" placeholder="Typ"><input name="owner" placeholder="Owner"><input name="url" placeholder="URL"><textarea name="notes" placeholder="Notatki"></textarea><button>Dodaj</button></form><div id="artifactList" class="grid"></div></section>
+    <section id="costs" class="tab"><h2>Ekonomia procesu</h2><form id="costForm"><input name="label" placeholder="Feature / etap" required><input name="provider" placeholder="Provider"><input name="input_tokens" type="number" placeholder="Input tokens"><input name="output_tokens" type="number" placeholder="Output tokens"><input name="amount" type="number" step="0.01" placeholder="Koszt"><input name="currency" value="USD"><button>Dodaj</button></form><div id="costList" class="grid"></div></section>
+    <section id="quality" class="tab"><h2>Jakość i wiarygodność</h2><form id="qualityForm"><input name="name" placeholder="Check" required><input name="category" placeholder="unit/integration/security"><select name="status"><option>planned</option><option>running</option><option>passed</option><option>failed</option></select><textarea name="evidence" placeholder="Dowód / link / komenda"></textarea><button>Dodaj</button></form><div id="qualityList" class="grid"></div></section>
+    <section id="insights" class="tab"><h2>Wnioski i refleksje</h2><form id="insightForm"><select name="kind"><option value="worked">Co zadziałało</option><option value="bottleneck">Bottleneck</option><option value="learning">Lekcja</option><option value="next_time">Następnym razem</option></select><textarea name="text" placeholder="Wniosek" required></textarea><input name="impact" placeholder="Impact"><button>Dodaj</button></form><div id="insightList" class="grid"></div></section>
+    <section id="demo" class="tab"><h2>Demo script</h2><form id="demoForm"><input name="position" type="number" placeholder="Kolejność"><input name="title" placeholder="Scena" required><input name="speaker" placeholder="Speaker"><textarea name="script" placeholder="Co powiedzieć/pokazać"></textarea><input name="duration_seconds" type="number" value="60"><button>Dodaj</button></form><ol id="demoList"></ol></section>
+  </main>
+  <script src="/app.js"></script>
+</body>
+</html>
