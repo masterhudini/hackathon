@@ -1,0 +1,1 @@
+"""MedBridge FastAPI prototype package."""
